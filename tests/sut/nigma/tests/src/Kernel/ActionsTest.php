@@ -16,7 +16,7 @@ final class ActionsTest extends KernelTestBase {
   /**
    * {@inheritdoc}
    */
-  protected static $modules = ['system', 'nigma'];
+  protected static $modules = ['system', 'user', 'nigma'];
 
   /**
    * Test callback.
