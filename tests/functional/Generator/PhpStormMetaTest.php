@@ -133,9 +133,6 @@ final class PhpStormMetaTest extends GeneratorTestBase {
         'olivero.nav-md',
         'olivero.sm',
         'olivero.xl',
-        'toolbar.narrow',
-        'toolbar.standard',
-        'toolbar.wide',
       );
       expectedArguments(\Drupal\breakpoint\BreakpointManager::createInstance(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
       expectedArguments(\Drupal\breakpoint\BreakpointManager::getDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
@@ -232,7 +229,7 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     self::assertStringContainsString('typed_data_manager__plugin_ids', $generated_content);
     self::assertStringContainsString('validation.constraint__plugin_ids', $generated_content);
 
-    self::assertSame(52, \substr_count($generated_content, 'registerArgumentsSet'));
+    self::assertSame(56, \substr_count($generated_content, 'registerArgumentsSet'));
   }
 
   /**
@@ -358,14 +355,11 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     namespace PHPSTORM_META {
 
       registerArgumentsSet('states',
-        'announcements_feed.last_fetch',
-        'asset.css_js_query_string',
-        'comment.maintain_entity_statistics',
-        'comment.node_comment_statistics_scale',
-        'help_search_unindexed_count',
-        'install_task',
     PHP;
     self::assertStringContainsString($states, $generated_content);
+    self::assertStringContainsString("    'asset.css_js_query_string',\n", $generated_content);
+    self::assertStringContainsString("    'comment.maintain_entity_statistics',\n", $generated_content);
+    self::assertStringContainsString("    'install_task',\n", $generated_content);
 
     $arguments = <<< 'PHP'
       expectedArguments(\Drupal\Core\State\StateInterface::get(), 0, argumentsSet('states'));
@@ -420,7 +414,6 @@ final class PhpStormMetaTest extends GeneratorTestBase {
         'block.block.claro_breadcrumbs',
         'block.block.claro_content',
         'block.block.claro_help',
-        'block.block.claro_help_search',
         'block.block.claro_local_actions',
     PHP;
     self::assertStringContainsString($configuration, $generated_content);
