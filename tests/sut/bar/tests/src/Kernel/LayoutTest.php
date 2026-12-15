@@ -75,6 +75,7 @@ final class LayoutTest extends KernelTestBase {
         ],
       ],
       'dependencies' => [],
+      'fonts' => [],
       'license' => [
         'name' => 'GPL-2.0-or-later',
         'url' => 'https://www.drupal.org/licensing/faq',

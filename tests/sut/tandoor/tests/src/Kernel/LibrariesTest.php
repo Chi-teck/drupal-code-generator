@@ -157,6 +157,7 @@ final class LibrariesTest extends KernelTestBase {
               ],
             ],
           'dependencies' => [],
+          'fonts' => [],
           'license' =>
             [
               'name' => 'GPL-2.0-or-later',

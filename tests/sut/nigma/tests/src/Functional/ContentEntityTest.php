@@ -166,7 +166,7 @@ final class ContentEntityTest extends BrowserTestBase {
     $this->assertPageTitle('Beer');
     $this->assertXpath('//div[text() = "Status"]/following-sibling::div[text() = "Enabled"]');
     $this->assertXpath('//div[text() = "Description"]/following-sibling::div/p[text() = "Dark"]');
-    $this->assertXpath('//div[text() = "Author"]/following-sibling::div/a[text() = "example_admin"]');
+    $this->assertXpath('//div[text() = "Author"]/following-sibling::div/*[text() = "example_admin"]');
     $this->assertXpath('//div[text() = "Authored on"]/following-sibling::div');
 
     // -- Test entity form.

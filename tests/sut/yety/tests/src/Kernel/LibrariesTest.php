@@ -56,6 +56,7 @@ final class LibrariesTest extends KernelTestBase {
             'core/drupalSettings',
             'yety/example_2',
           ],
+          'fonts' => [],
           'license' => [
             'name' => 'GPL-2.0-or-later',
             'url' => 'https://www.drupal.org/licensing/faq',
@@ -89,6 +90,7 @@ final class LibrariesTest extends KernelTestBase {
           ],
         ],
         'dependencies' => ['core/jquery'],
+        'fonts' => [],
       ],
       'example_3' => [
         'remote' => 'https://example.com',
@@ -109,6 +111,7 @@ final class LibrariesTest extends KernelTestBase {
         ],
         'dependencies' => [],
         'css' => [],
+        'fonts' => [],
       ],
     ];
   }
