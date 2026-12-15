@@ -51,11 +51,8 @@ trait TestTrait {
       return \trim(\preg_replace('#\s+#', ' ', $message));
     };
     $xpath = '//div[@aria-label="' . \ucfirst($type) . ' message"]';
-    // Error messages have one more wrapper.
-    if ($type === 'error') {
-      $xpath .= '/div[@role = "alert"]';
-    }
-    $wrapper = $this->xpath($xpath);
+    // Before Drupal 11.5, error messages have one more wrapper.
+    $wrapper = $this->xpath($xpath . '/div[@role = "alert"]') ?: $this->xpath($xpath);
     if (isset($wrapper[0])) {
       unset($wrapper[0]->h2);
       $items = $wrapper[0]->findAll('xpath', '/ul/li');

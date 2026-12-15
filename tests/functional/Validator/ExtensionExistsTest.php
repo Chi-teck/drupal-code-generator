@@ -36,8 +36,7 @@ final class ExtensionExistsTest extends FunctionalTestBase {
   public function testThemeExists(): void {
     $theme_handler = self::bootstrap()->get('theme_handler');
     $validator = new ExtensionExists(new ThemeInfo($theme_handler), GeneratorType::THEME_COMPONENT);
-    self::assertSame('olivero', $validator('olivero'));
-    self::assertSame('claro', $validator('claro'));
+    self::assertSame('default_admin', $validator('default_admin'));
     self::expectExceptionObject(new \UnexpectedValueException('Theme "bartik" does not exists.'));
     $validator('bartik');
   }

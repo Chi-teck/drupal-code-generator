@@ -115,7 +115,8 @@ final class PhpStormMetaTest extends GeneratorTestBase {
   private function assertPlugins(): void {
     $generated_content = $this->getGeneratedContent('.phpstorm.meta.php/plugins.php');
 
-    // Check the beginning of the file.
+    // Check the beginning of the file. Which breakpoints exist depends on the
+    // themes the Drupal version installs, so they aren't checked.
     $entity_types = <<< 'PHP'
     <?php
 
@@ -124,26 +125,8 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     namespace PHPSTORM_META {
 
       // -- breakpoint.manager.
-      registerArgumentsSet('breakpoint.manager__plugin_ids',
-        'olivero.grid-max',
-        'olivero.grid-md',
-        'olivero.lg',
-        'olivero.md',
-        'olivero.nav',
-        'olivero.nav-md',
-        'olivero.sm',
-        'olivero.xl',
-      );
-      expectedArguments(\Drupal\breakpoint\BreakpointManager::createInstance(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManager::getDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManager::hasDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManager::processDefinition(), 1, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManagerInterface::createInstance(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManagerInterface::getDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManagerInterface::hasDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManagerInterface::processDefinition(), 1, argumentsSet('breakpoint.manager__plugin_ids'));
     PHP;
-    self::assertStringContainsString($entity_types, $generated_content);
+    self::assertStringStartsWith($entity_types, $generated_content);
 
     // Check the middle of the file.
     $entity_types = <<< 'PHP'
@@ -179,7 +162,6 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     self::assertStringContainsString($entity_types, $generated_content);
 
     // Make sure all plugin types are in place.
-    self::assertStringContainsString('breakpoint.manager__plugin_ids', $generated_content);
     self::assertStringContainsString('config.typed__plugin_ids', $generated_content);
     self::assertStringContainsString('entity_type.manager__plugin_ids', $generated_content);
     self::assertStringContainsString('image.toolkit.manager__plugin_ids', $generated_content);
@@ -277,10 +259,10 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     PHP;
     self::assertStringContainsString($modules, $generated_content);
 
+    // The other installed themes depend on the Drupal version.
+    self::assertMatchesRegularExpression("/  registerArgumentsSet\('themes',\n(    '[a-z_]+',\n)*    'default_admin',\n/", $generated_content);
+
     $themes = <<< 'PHP'
-      registerArgumentsSet('themes',
-        'claro',
-        'olivero',
       );
       expectedArguments(\Drupal\Core\Extension\ThemeHandlerInterface::getBaseThemes(), 1, argumentsSet('themes'));
       expectedArguments(\Drupal\Core\Extension\ThemeHandlerInterface::getName(), 0, argumentsSet('themes'));
@@ -411,12 +393,11 @@ final class PhpStormMetaTest extends GeneratorTestBase {
       registerArgumentsSet('configs',
         'announcements_feed.settings',
         'automated_cron.settings',
-        'block.block.claro_breadcrumbs',
-        'block.block.claro_content',
-        'block.block.claro_help',
-        'block.block.claro_local_actions',
     PHP;
     self::assertStringContainsString($configuration, $generated_content);
+    // The blocks that themes place depend on the Drupal version.
+    self::assertStringContainsString("    'default_admin.settings',\n", $generated_content);
+    self::assertStringContainsString("    'system.site',\n", $generated_content);
 
     $arguments = <<< 'PHP'
       expectedArguments(\Drupal\Core\Config\ConfigFactoryInterface::getEditable(), 0, argumentsSet('configs'));

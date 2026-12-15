@@ -28,7 +28,7 @@ final class ConfigInfoTest extends FunctionalTestBase {
     $config_names = $config_info->getConfigNames();
     self::assertGreaterThan(150, \count($config_names));
     self::assertContains('automated_cron.settings', $config_names);
-    self::assertContains('claro.settings', $config_names);
+    self::assertContains('default_admin.settings', $config_names);
     self::assertContains('core.entity_view_mode.node.full', $config_names);
     self::assertContains('system.site', $config_names);
     self::assertContains('views.view.content', $config_names);

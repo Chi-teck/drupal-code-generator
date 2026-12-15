@@ -32,6 +32,14 @@ final class LibrariesTest extends KernelTestBase {
   public function testLibraries(): void {
     $libraries = $this->container->get('library.discovery')
       ->getLibrariesByExtension('shreya');
+    // Drupal 11.5 adds these keys, which don't depend on the generated code.
+    foreach ($libraries as &$library) {
+      unset($library['aggregate_target']);
+      foreach ($library['css'] as &$file) {
+        unset($file['category']);
+      }
+    }
+    unset($library, $file);
     self::assertSame(self::getExpectedLibraries(), $libraries);
   }
 

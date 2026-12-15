@@ -36,10 +36,7 @@ else
   echo '🚩 Install Drupal'
   mkdir -m 777 $drupal_dir/sites/default/files
   php $drupal_dir/core/scripts/drupal install standard
-  # Drupal 11.4 moved these out of the standard profile, and the tests expect them.
-  for recipe in article_comment page_content_type content_search basic_shortcuts; do
-    php $drupal_dir/core/scripts/drupal recipe $drupal_dir/core/recipes/$recipe
-  done
+  php $drupal_dir/core/scripts/drupal recipe $root_dir/scripts/recipes/dcg_functional
   echo '🚩 Update cache'
   if [[ ! -d $cache_dir ]]; then
     mkdir -p $cache_dir

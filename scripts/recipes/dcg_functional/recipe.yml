@@ -1,0 +1,10 @@
+name: 'DCG functional tests'
+description: 'Adds what the functional tests expect beyond the standard profile, which changes between Drupal core versions.'
+type: 'Site'
+recipes:
+  - core/recipes/article_comment
+  - core/recipes/page_content_type
+  - core/recipes/content_search
+  - core/recipes/basic_shortcuts
+install:
+  - default_admin
