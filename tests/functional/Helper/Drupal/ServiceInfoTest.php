@@ -38,14 +38,14 @@ final class ServiceInfoTest extends FunctionalTestBase {
 
     $service_ids = $service_info->getServicesIds();
     self::assertGreaterThan(545, \count($service_ids));
-    self::assertLessThan(575, \count($service_ids));
+    self::assertLessThan(600, \count($service_ids));
 
     // Check if the services are sorted alphabetically.
     $expected_service_ids = [
       'access_arguments_resolver_factory',
       'access_check.admin_menu_block_page',
       'access_check.admin_overview_page',
-      'access_check.contact_personal',
+      'access_check.block_content_reusable',
       'access_check.cron',
     ];
     self::assertSame($expected_service_ids, \array_slice($service_ids, 0, 5));
@@ -59,13 +59,13 @@ final class ServiceInfoTest extends FunctionalTestBase {
 
     $definitions = $service_info->getServiceDefinitions();
     self::assertGreaterThan(545, \count($definitions));
-    self::assertLessThan(575, \count($definitions));
+    self::assertLessThan(600, \count($definitions));
 
     $expected_service_ids = [
       'access_arguments_resolver_factory',
       'access_check.admin_menu_block_page',
       'access_check.admin_overview_page',
-      'access_check.contact_personal',
+      'access_check.block_content_reusable',
       'access_check.cron',
     ];
     self::assertSame($expected_service_ids, \array_slice(\array_keys($definitions), 0, 5));
@@ -98,13 +98,13 @@ final class ServiceInfoTest extends FunctionalTestBase {
 
     $classes = $service_info->getServiceClasses();
     self::assertGreaterThan(545, \count($classes));
-    self::assertLessThan(575, \count($classes));
+    self::assertLessThan(600, \count($classes));
 
     $expected_service_classes = [
       'access_arguments_resolver_factory' => '\Drupal\Core\Access\AccessArgumentsResolverFactory',
       'access_check.admin_menu_block_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
       'access_check.admin_overview_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
-      'access_check.contact_personal' => '\Drupal\contact\Access\ContactPageAccess',
+      'access_check.block_content_reusable' => '\Drupal\block_content\Access\BlockContentIsReusableAccessCheck',
       'access_check.cron' => '\Drupal\system\Access\CronAccessCheck',
     ];
     self::assertSame($expected_service_classes, \array_slice($classes, 0, 5));

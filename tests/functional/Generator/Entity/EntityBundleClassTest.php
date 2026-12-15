@@ -46,8 +46,9 @@ final class EntityBundleClassTest extends GeneratorTestBase {
       [4] Custom menu link
       [5] Content
       [6] URL alias
-      [7] Taxonomy term
-      [8] User
+      [7] Shortcut link
+      [8] Taxonomy term
+      [9] User
      ➤ 
 
      Bundles, comma separated:
@@ -108,8 +109,9 @@ final class EntityBundleClassTest extends GeneratorTestBase {
       [4] Custom menu link
       [5] Content
       [6] URL alias
-      [7] Taxonomy term
-      [8] User
+      [7] Shortcut link
+      [8] Taxonomy term
+      [9] User
      ➤ 
 
      Bundles, comma separated:

@@ -350,7 +350,7 @@ final class FieldTest extends BrowserTestBase {
     $this->drupalGet('admin/structure/types/manage/page/form-display');
     $this->assertXpath('//tr[@id = "field-foo"]/td/div[text() = "Foo: bar"]');
 
-    $this->drupalGet('admin/structure/types/manage/page/display');
+    $this->drupalGet('admin/structure/types/manage/page/display/default');
     $this->assertXpath('//tr[@id = "field-foo"]/td/div[text() = "Foo: bar"]');
 
     $this->drupalGet('node/add/page');
@@ -373,7 +373,7 @@ final class FieldTest extends BrowserTestBase {
     $this->assertXpath('//label[text() = "Value 5"]/following::a[@href = "https://www.drupal.org" and text() = "https://www.drupal.org"][1]');
 
     // Key-value formatter.
-    $this->drupalGet('admin/structure/types/manage/page/display');
+    $this->drupalGet('admin/structure/types/manage/page/display/default');
     $edit = [
       'fields[field_foo][type]' => 'bar_example_3_key_value',
     ];
@@ -386,7 +386,7 @@ final class FieldTest extends BrowserTestBase {
     $this->assertXpath('//table/tbody/tr/th[text() = "Value 5"]/following::td[text() = "https://www.drupal.org"]');
 
     // Table formatter.
-    $this->drupalGet('admin/structure/types/manage/page/display');
+    $this->drupalGet('admin/structure/types/manage/page/display/default');
     $edit = [
       'fields[field_foo][type]' => 'bar_example_3_table',
     ];

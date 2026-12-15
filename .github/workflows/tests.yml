@@ -20,7 +20,7 @@ jobs:
         php:
           - "8.3"
         drupal:
-          - "11.x"
+          - "11.4.x"
         dependency-mode:
           - prefer-stable
           - prefer-lowest
@@ -41,12 +41,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           ini-values: zend.assertions=1
-          tools: composer:v2
-
-      - name: Install Symfony CLI
-        run: |
-          echo 'deb [trusted=yes] https://repo.symfony.com/apt/ /' | sudo tee /etc/apt/sources.list.d/symfony-cli.list
-          sudo apt update && sudo apt install symfony-cli
+          tools: composer:v2, symfony-cli
 
       - name: Install dependencies
         run: composer install --ansi

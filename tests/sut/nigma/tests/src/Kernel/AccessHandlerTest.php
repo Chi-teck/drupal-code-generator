@@ -61,7 +61,7 @@ final class AccessHandlerTest extends KernelTestBase {
   /**
    * Test callback.
    */
-  #[DataProvider('testAccessHandlerProvider')]
+  #[DataProvider('accessHandlerProvider')]
   public function testAccessHandler(array $permissions, array $expected_access): void {
     $account = $this->createUser($permissions);
 
@@ -87,7 +87,7 @@ final class AccessHandlerTest extends KernelTestBase {
   /**
    * Data provider callback.
    */
-  public static function testAccessHandlerProvider(): array {
+  public static function accessHandlerProvider(): array {
     $data[] = [
       ['view example'],
       ['view'],

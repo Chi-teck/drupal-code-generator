@@ -46,7 +46,7 @@ final class HookTest extends GeneratorTestBase {
     $input = [
       'example',
       'Example',
-      NULL,
+      '',
       'wrong',
       'theme',
     ];

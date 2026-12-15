@@ -19,6 +19,6 @@
     ],
     "support": {
         "issues": "https://www.drupal.org/project/issues/example",
-        "source": "http://cgit.drupalcode.org/example"
+        "source": "https://git.drupalcode.org/project/example"
     }
 }
