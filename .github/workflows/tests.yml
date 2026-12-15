@@ -41,11 +41,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           ini-values: zend.assertions=1
-          tools: composer:v2
-
-      - name: Install Symfony CLI
-        run: |
-          curl -sSfL https://github.com/symfony-cli/symfony-cli/releases/latest/download/symfony-cli_linux_amd64.tar.gz | sudo tar -xz -C /usr/local/bin symfony
+          tools: composer:v2, symfony-cli
 
       - name: Install dependencies
         run: composer install --ansi
