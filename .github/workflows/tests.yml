@@ -20,7 +20,7 @@ jobs:
         php:
           - "8.3"
         drupal:
-          - "11.x"
+          - "11.3.x"
         dependency-mode:
           - prefer-stable
           - prefer-lowest
@@ -45,8 +45,7 @@ jobs:
 
       - name: Install Symfony CLI
         run: |
-          echo 'deb [trusted=yes] https://repo.symfony.com/apt/ /' | sudo tee /etc/apt/sources.list.d/symfony-cli.list
-          sudo apt update && sudo apt install symfony-cli
+          curl -sSfL https://github.com/symfony-cli/symfony-cli/releases/latest/download/symfony-cli_linux_amd64.tar.gz | sudo tar -xz -C /usr/local/bin symfony
 
       - name: Install dependencies
         run: composer install --ansi

@@ -168,6 +168,7 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     // Check the end of the file.
     $entity_types = <<< 'PHP'
         'ValidReference',
+        'ValidSequenceKeys',
       );
       expectedArguments(\Drupal\Core\Validation\ConstraintManager::createInstance(), 0, argumentsSet('validation.constraint__plugin_ids'));
       expectedArguments(\Drupal\Core\Validation\ConstraintManager::getDefinition(), 0, argumentsSet('validation.constraint__plugin_ids'));
@@ -311,7 +312,7 @@ final class PhpStormMetaTest extends GeneratorTestBase {
           'access_arguments_resolver_factory' => '\Drupal\Core\Access\AccessArgumentsResolverFactory',
           'access_check.admin_menu_block_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
           'access_check.admin_overview_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
-          'access_check.contact_personal' => '\Drupal\contact\Access\ContactPageAccess',
+          'access_check.block_content_reusable' => '\Drupal\block_content\Access\BlockContentIsReusableAccessCheck',
           'access_check.cron' => '\Drupal\system\Access\CronAccessCheck',
     PHP;
     self::assertStringContainsString($services_1, $generated_content);
@@ -323,7 +324,7 @@ final class PhpStormMetaTest extends GeneratorTestBase {
           'access_arguments_resolver_factory' => '\Drupal\Core\Access\AccessArgumentsResolverFactory',
           'access_check.admin_menu_block_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
           'access_check.admin_overview_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
-          'access_check.contact_personal' => '\Drupal\contact\Access\ContactPageAccess',
+          'access_check.block_content_reusable' => '\Drupal\block_content\Access\BlockContentIsReusableAccessCheck',
           'access_check.cron' => '\Drupal\system\Access\CronAccessCheck',
           'access_check.csrf' => '\Drupal\Core\Access\CsrfAccessCheck',
     PHP;
