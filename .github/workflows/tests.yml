@@ -17,13 +17,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php:
-          - "8.3"
-        drupal:
-          - "11.x"
-        dependency-mode:
-          - prefer-stable
-          - prefer-lowest
+        include:
+          # The oldest supported PHP, core and dependencies.
+          - php: "8.3"
+            drupal: "11.4.x"
+            dependency-mode: prefer-lowest
+          # The newest.
+          - php: "8.5"
+            drupal: "11.5.x"
+            dependency-mode: prefer-stable
     steps:
       - uses: actions/checkout@v3
 
@@ -41,12 +43,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           ini-values: zend.assertions=1
-          tools: composer:v2
-
-      - name: Install Symfony CLI
-        run: |
-          echo 'deb [trusted=yes] https://repo.symfony.com/apt/ /' | sudo tee /etc/apt/sources.list.d/symfony-cli.list
-          sudo apt update && sudo apt install symfony-cli
+          tools: composer:v2, symfony-cli
 
       - name: Install dependencies
         run: composer install --ansi
@@ -55,6 +52,8 @@ jobs:
         run: composer update --${{ matrix.dependency-mode }} --ansi
 
       - name: Run lint
+        # Psalm 5 needs PHP 8.3 or lower, and Psalm 6 reports issues the code doesn't address yet.
+        if: matrix.php == '8.3'
         run: ./scripts/lint.sh
 
       - name: Run unit tests

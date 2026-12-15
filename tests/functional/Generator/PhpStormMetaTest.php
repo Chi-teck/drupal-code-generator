@@ -115,7 +115,8 @@ final class PhpStormMetaTest extends GeneratorTestBase {
   private function assertPlugins(): void {
     $generated_content = $this->getGeneratedContent('.phpstorm.meta.php/plugins.php');
 
-    // Check the beginning of the file.
+    // Check the beginning of the file. Which breakpoints exist depends on the
+    // themes the Drupal version installs, so they aren't checked.
     $entity_types = <<< 'PHP'
     <?php
 
@@ -124,29 +125,8 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     namespace PHPSTORM_META {
 
       // -- breakpoint.manager.
-      registerArgumentsSet('breakpoint.manager__plugin_ids',
-        'olivero.grid-max',
-        'olivero.grid-md',
-        'olivero.lg',
-        'olivero.md',
-        'olivero.nav',
-        'olivero.nav-md',
-        'olivero.sm',
-        'olivero.xl',
-        'toolbar.narrow',
-        'toolbar.standard',
-        'toolbar.wide',
-      );
-      expectedArguments(\Drupal\breakpoint\BreakpointManager::createInstance(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManager::getDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManager::hasDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManager::processDefinition(), 1, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManagerInterface::createInstance(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManagerInterface::getDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManagerInterface::hasDefinition(), 0, argumentsSet('breakpoint.manager__plugin_ids'));
-      expectedArguments(\Drupal\breakpoint\BreakpointManagerInterface::processDefinition(), 1, argumentsSet('breakpoint.manager__plugin_ids'));
     PHP;
-    self::assertStringContainsString($entity_types, $generated_content);
+    self::assertStringStartsWith($entity_types, $generated_content);
 
     // Check the middle of the file.
     $entity_types = <<< 'PHP'
@@ -168,6 +148,7 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     // Check the end of the file.
     $entity_types = <<< 'PHP'
         'ValidReference',
+        'ValidSequenceKeys',
       );
       expectedArguments(\Drupal\Core\Validation\ConstraintManager::createInstance(), 0, argumentsSet('validation.constraint__plugin_ids'));
       expectedArguments(\Drupal\Core\Validation\ConstraintManager::getDefinition(), 0, argumentsSet('validation.constraint__plugin_ids'));
@@ -181,7 +162,6 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     self::assertStringContainsString($entity_types, $generated_content);
 
     // Make sure all plugin types are in place.
-    self::assertStringContainsString('breakpoint.manager__plugin_ids', $generated_content);
     self::assertStringContainsString('config.typed__plugin_ids', $generated_content);
     self::assertStringContainsString('entity_type.manager__plugin_ids', $generated_content);
     self::assertStringContainsString('image.toolkit.manager__plugin_ids', $generated_content);
@@ -231,7 +211,7 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     self::assertStringContainsString('typed_data_manager__plugin_ids', $generated_content);
     self::assertStringContainsString('validation.constraint__plugin_ids', $generated_content);
 
-    self::assertSame(52, \substr_count($generated_content, 'registerArgumentsSet'));
+    self::assertSame(56, \substr_count($generated_content, 'registerArgumentsSet'));
   }
 
   /**
@@ -279,10 +259,10 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     PHP;
     self::assertStringContainsString($modules, $generated_content);
 
+    // The other installed themes depend on the Drupal version.
+    self::assertMatchesRegularExpression("/  registerArgumentsSet\('themes',\n(    '[a-z_]+',\n)*    'default_admin',\n/", $generated_content);
+
     $themes = <<< 'PHP'
-      registerArgumentsSet('themes',
-        'claro',
-        'olivero',
       );
       expectedArguments(\Drupal\Core\Extension\ThemeHandlerInterface::getBaseThemes(), 1, argumentsSet('themes'));
       expectedArguments(\Drupal\Core\Extension\ThemeHandlerInterface::getName(), 0, argumentsSet('themes'));
@@ -311,7 +291,7 @@ final class PhpStormMetaTest extends GeneratorTestBase {
           'access_arguments_resolver_factory' => '\Drupal\Core\Access\AccessArgumentsResolverFactory',
           'access_check.admin_menu_block_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
           'access_check.admin_overview_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
-          'access_check.contact_personal' => '\Drupal\contact\Access\ContactPageAccess',
+          'access_check.block_content_reusable' => '\Drupal\block_content\Access\BlockContentIsReusableAccessCheck',
           'access_check.cron' => '\Drupal\system\Access\CronAccessCheck',
     PHP;
     self::assertStringContainsString($services_1, $generated_content);
@@ -323,7 +303,7 @@ final class PhpStormMetaTest extends GeneratorTestBase {
           'access_arguments_resolver_factory' => '\Drupal\Core\Access\AccessArgumentsResolverFactory',
           'access_check.admin_menu_block_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
           'access_check.admin_overview_page' => '\Drupal\system\Access\SystemAdminMenuBlockAccessCheck',
-          'access_check.contact_personal' => '\Drupal\contact\Access\ContactPageAccess',
+          'access_check.block_content_reusable' => '\Drupal\block_content\Access\BlockContentIsReusableAccessCheck',
           'access_check.cron' => '\Drupal\system\Access\CronAccessCheck',
           'access_check.csrf' => '\Drupal\Core\Access\CsrfAccessCheck',
     PHP;
@@ -357,14 +337,11 @@ final class PhpStormMetaTest extends GeneratorTestBase {
     namespace PHPSTORM_META {
 
       registerArgumentsSet('states',
-        'announcements_feed.last_fetch',
-        'asset.css_js_query_string',
-        'comment.maintain_entity_statistics',
-        'comment.node_comment_statistics_scale',
-        'help_search_unindexed_count',
-        'install_task',
     PHP;
     self::assertStringContainsString($states, $generated_content);
+    self::assertStringContainsString("    'asset.css_js_query_string',\n", $generated_content);
+    self::assertStringContainsString("    'comment.maintain_entity_statistics',\n", $generated_content);
+    self::assertStringContainsString("    'install_task',\n", $generated_content);
 
     $arguments = <<< 'PHP'
       expectedArguments(\Drupal\Core\State\StateInterface::get(), 0, argumentsSet('states'));
@@ -416,13 +393,11 @@ final class PhpStormMetaTest extends GeneratorTestBase {
       registerArgumentsSet('configs',
         'announcements_feed.settings',
         'automated_cron.settings',
-        'block.block.claro_breadcrumbs',
-        'block.block.claro_content',
-        'block.block.claro_help',
-        'block.block.claro_help_search',
-        'block.block.claro_local_actions',
     PHP;
     self::assertStringContainsString($configuration, $generated_content);
+    // The blocks that themes place depend on the Drupal version.
+    self::assertStringContainsString("    'default_admin.settings',\n", $generated_content);
+    self::assertStringContainsString("    'system.site',\n", $generated_content);
 
     $arguments = <<< 'PHP'
       expectedArguments(\Drupal\Core\Config\ConfigFactoryInterface::getEditable(), 0, argumentsSet('configs'));

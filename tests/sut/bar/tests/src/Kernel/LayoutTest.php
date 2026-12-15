@@ -75,6 +75,7 @@ final class LayoutTest extends KernelTestBase {
         ],
       ],
       'dependencies' => [],
+      'fonts' => [],
       'license' => [
         'name' => 'GPL-2.0-or-later',
         'url' => 'https://www.drupal.org/licensing/faq',
@@ -83,6 +84,12 @@ final class LayoutTest extends KernelTestBase {
     ];
     $definition = $this->container->get('library.discovery')
       ->getLibraryByName('bar', 'foo');
+    // Drupal 11.5 adds these keys, which don't depend on the generated code.
+    unset($definition['aggregate_target']);
+    foreach ($definition['css'] as &$file) {
+      unset($file['category']);
+    }
+    unset($file);
     self::assertSame($expected_definition, $definition);
   }
 

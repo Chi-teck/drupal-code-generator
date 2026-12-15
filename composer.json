@@ -20,7 +20,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "drupal/core-composer-scaffold": false
+            "drupal/core-composer-scaffold": false,
+            "symfony/runtime": false
         }
     },
     "require": {
@@ -44,7 +45,7 @@
         "squizlabs/php_codesniffer": "^3.9",
         "symfony/var-dumper": "^7.4 || ^8",
         "symfony/yaml": "^7.4 || ^8",
-        "vimeo/psalm": "^5.24.0"
+        "vimeo/psalm": "^5.24.0 || ^6"
     },
     "conflict": {
         "squizlabs/php_codesniffer": "<3.6",

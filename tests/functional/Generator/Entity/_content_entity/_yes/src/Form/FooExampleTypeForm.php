@@ -64,7 +64,7 @@ final class FooExampleTypeForm extends BundleEntityFormBase {
 
     $message_args = ['%label' => $this->entity->label()];
     $this->messenger()->addStatus(
-      match($result) {
+      match ($result) {
         SAVED_NEW => $this->t('The example type %label has been added.', $message_args),
         SAVED_UPDATED => $this->t('The example type %label has been updated.', $message_args),
       }
