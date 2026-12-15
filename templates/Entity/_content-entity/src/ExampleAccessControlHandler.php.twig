@@ -26,7 +26,7 @@ final class {{ class }}AccessControlHandler extends EntityAccessControlHandler {
       return AccessResult::allowed()->cachePerPermissions();
     }
 
-    return match($operation) {
+    return match ($operation) {
       'view' => AccessResult::allowedIfHasPermission($account, '{{ permissions.view }}'),
       'update' => AccessResult::allowedIfHasPermission($account, '{{ permissions.edit }}'),
       'delete' => AccessResult::allowedIfHasPermission($account, '{{ permissions.delete }}'),
